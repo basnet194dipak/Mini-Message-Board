@@ -1,5 +1,5 @@
 import { Router } from "express";
-import {addMessages} from "../db.js";
+import { NewMessageController } from "../controller/newMessageController.js";
 
 const newRouter = Router();
 
@@ -8,13 +8,6 @@ newRouter.get("/",(req, res)=>{
     // res.send("Hello")
 })
 
-newRouter.post("/", (req,res)=>{
-    const data = req.body
-    const name = data.name
-    const message = data.message
-    addMessages(message, name)
-
-    res.redirect("/")
-})
+newRouter.post("/", NewMessageController)
 
 export default newRouter

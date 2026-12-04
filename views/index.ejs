@@ -3,15 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="theme-color" content="#f5f7f8">
+    <title>Message Board</title>
+    <link rel="stylesheet" href="/index_style.css">
 </head>
 <body>
-    <% for (let i = 0; i < message.length; i++){ %>
-        <ol>
-            <li><%= message[i].user %></li>
-            <li><%= message[i].text %></li>
-            <li><%= message[i].added %></li>
-        </ol>
-    <%}%>
+    <main class="page-shell">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">A little corner of the internet</p>
+                <h1>Message Board</h1>
+                <p class="intro">Drop a note, share a thought, and see what everyone has to say.</p>
+            </div>
+            <a class="button-link" href="/new">Write a message <span aria-hidden="true">&nbsp;+</span></a>
+        </header>
+        <% if (message.length) { %>
+            <section class="message-list" aria-label="Messages">
+                <% for (let i = 0; i < message.length; i++) { %>
+                    <article class="message-card">
+                        <div class="message-meta">
+                            <span class="avatar" aria-hidden="true"><%= message[i].user.charAt(0) %></span>
+                            <div>
+                                <h2 class="author"><%= message[i].user %></h2>
+                                <time class="timestamp" datetime="<%= message[i].added.toISOString() %>"><%= message[i].added.toLocaleString() %></time>
+                            </div>
+                        </div>
+                        <p class="message-text"><%= message[i].text %></p>
+                    </article>
+                <% } %>
+            </section>
+        <% } else { %>
+            <section class="empty-state">
+                <p>It’s quiet here for now. Be the first to leave a message.</p>
+                <a class="button-link" href="/new">Write the first message</a>
+            </section>
+        <% } %>
+    </main>
 </body>
 </html>
