@@ -1,9 +1,11 @@
 import express from "express"
 import dotenv from "dotenv"
-import { messages } from "./db.js"
 import path from "node:path"
 
 import { fileURLToPath } from "node:url";
+
+import indexRouter from "./routes/indexRouter.js";
+import NewRouter from "./routes/newRouter.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -19,14 +21,13 @@ app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
 
-app.get("/", (req, res)=>{
-    console.log(messages)
-    res.render("index", {message: messages})
-})
+app.use(express.urlencoded({ extended: true }));
 
-app.get("/new",(req, res)=>{
-    res.send("Hello world")
-})
+
+
+app.use("/new",NewRouter)
+app.use("/",indexRouter)
+
 
 
 
