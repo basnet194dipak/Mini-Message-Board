@@ -11,4 +11,8 @@ const messages = [
   }
 ];
 
-export {messages};
+function addMessages(messageText, messageUser)
+{
+  messages.push({ text: messageText, user: messageUser, added: new Date() });
+}
+export {messages,addMessages};
